@@ -1,0 +1,153 @@
+// SWatch.rc - Resource script
+
+#include "Resource.h"
+#include <winres.h>
+
+/////////////////////////////////////////////////////////////////////////////
+// Icon
+IDI_SWATCH          ICON    "res\\SWatch.ico"
+IDI_SWATCH_SMALL    ICON    "res\\SWatch_small.ico"
+
+/////////////////////////////////////////////////////////////////////////////
+// Menu
+
+IDR_MAINMENU MENU
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "E&xit",                   ID_FILE_EXIT
+    END
+    POPUP "&View"
+    BEGIN
+        MENUITEM "&Always On Top",          ID_VIEW_ALWAYSONTOP, CHECKED
+        MENUITEM SEPARATOR
+        MENUITEM "&Settings...",            ID_VIEW_SETTINGS
+    END
+    POPUP "F&ace"
+    BEGIN
+        MENUITEM "(No faces loaded)",       0, GRAYED
+    END
+END
+
+IDR_TRAYMENU MENU
+BEGIN
+    POPUP "Tray"
+    BEGIN
+        MENUITEM "&Show Watch",             ID_TRAY_SHOW
+        MENUITEM SEPARATOR
+        MENUITEM "S&ettings...",            ID_TRAY_SETTINGS
+        MENUITEM SEPARATOR
+        MENUITEM "E&xit",                   ID_TRAY_EXIT
+    END
+END
+
+/////////////////////////////////////////////////////////////////////////////
+// Dialog
+
+IDD_SETTINGS DIALOGEX 0, 0, 270, 265
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "SWatch Settings"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    GROUPBOX        "Display",IDC_STATIC,7,7,256,55
+    CONTROL         "&Always on top",IDC_CHECK_ONTOP,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,15,20,80,10
+    CONTROL         "&Remember position",IDC_CHECK_REMEMBER_POS,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,15,35,80,10
+    LTEXT           "Opacity:",IDC_STATIC,140,20,30,8
+    CONTROL         "",IDC_SLIDER_OPACITY,"msctls_trackbar32",TBS_BOTH | TBS_NOTICKS | WS_TABSTOP,170,18,65,15
+    LTEXT           "100%",IDC_STATIC_OPACITY,215,35,30,8
+
+    GROUPBOX        "Startup",IDC_STATIC,7,67,256,30
+    CONTROL         "&Start with Windows",IDC_CHECK_STARTUP,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,15,80,100,10
+
+    GROUPBOX        "Location",IDC_STATIC,7,102,256,50
+    CONTROL         "&ZIP/Postal Code:",IDC_RADIO_ZIPCODE,"Button",BS_AUTORADIOBUTTON | WS_GROUP | WS_TABSTOP,15,117,70,10
+    EDITTEXT        IDC_EDIT_ZIPCODE,90,115,60,14,ES_AUTOHSCROLL
+    COMBOBOX        IDC_COMBO_COUNTRY,155,115,100,100,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    CONTROL         "C&oordinates:",IDC_RADIO_COORDS,"Button",BS_AUTORADIOBUTTON | WS_TABSTOP,15,135,55,10
+    LTEXT           "Lat:",IDC_STATIC,90,137,15,8
+    EDITTEXT        IDC_EDIT_LATITUDE,105,135,50,14,ES_AUTOHSCROLL
+    LTEXT           "Lon:",IDC_STATIC,160,137,15,8
+    EDITTEXT        IDC_EDIT_LONGITUDE,175,135,80,14,ES_AUTOHSCROLL
+
+    GROUPBOX        "Temperature Unit",IDC_STATIC,7,157,256,25
+    CONTROL         "C&elsius",IDC_RADIO_CELSIUS,"Button",BS_AUTORADIOBUTTON | WS_GROUP | WS_TABSTOP,15,169,45,10
+    CONTROL         "&Fahrenheit",IDC_RADIO_FAHRENHEIT,"Button",BS_AUTORADIOBUTTON | WS_TABSTOP,70,169,55,10
+
+    GROUPBOX        "Current Location",IDC_STATIC,7,187,256,40
+    LTEXT           "Not set",IDC_STATIC_LOCATION_INFO,15,200,200,20
+    PUSHBUTTON      "Clear",IDC_BTN_LOOKUP,210,200,45,14
+
+    DEFPUSHBUTTON   "OK",IDOK,158,240,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,213,240,50,14
+END
+
+IDD_LOCATION DIALOGEX 0, 0, 260, 165
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Set Location"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    GROUPBOX        "Location Method",IDC_STATIC,7,7,246,50
+    CONTROL         "&ZIP/Postal Code:",IDC_RADIO_ZIPCODE,"Button",BS_AUTORADIOBUTTON | WS_GROUP | WS_TABSTOP,15,22,70,10
+    EDITTEXT        IDC_EDIT_ZIPCODE,90,20,60,14,ES_AUTOHSCROLL
+    COMBOBOX        IDC_COMBO_COUNTRY,155,20,90,100,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    CONTROL         "&Coordinates:",IDC_RADIO_COORDS,"Button",BS_AUTORADIOBUTTON | WS_TABSTOP,15,40,55,10
+    LTEXT           "Lat:",IDC_STATIC,90,42,15,8
+    EDITTEXT        IDC_EDIT_LATITUDE,105,40,50,14,ES_AUTOHSCROLL
+    LTEXT           "Lon:",IDC_STATIC,160,42,15,8
+    EDITTEXT        IDC_EDIT_LONGITUDE,175,40,70,14,ES_AUTOHSCROLL
+
+    GROUPBOX        "Temperature Unit",IDC_STATIC,7,62,246,25
+    CONTROL         "&Celsius",IDC_RADIO_CELSIUS,"Button",BS_AUTORADIOBUTTON | WS_GROUP | WS_TABSTOP,15,74,45,10
+    CONTROL         "&Fahrenheit",IDC_RADIO_FAHRENHEIT,"Button",BS_AUTORADIOBUTTON | WS_TABSTOP,70,74,55,10
+
+    GROUPBOX        "Current Location",IDC_STATIC,7,92,246,40
+    LTEXT           "Not set",IDC_STATIC_LOCATION_INFO,15,105,230,20
+
+    DEFPUSHBUTTON   "OK",IDOK,95,140,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,150,140,50,14
+    PUSHBUTTON      "Clear",IDC_BTN_LOOKUP,205,140,45,14
+END
+
+/////////////////////////////////////////////////////////////////////////////
+// Version
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,0,0,0
+ PRODUCTVERSION 1,0,0,0
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x40004L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "CompanyName", "SWatch"
+            VALUE "FileDescription", "SWatch - Transparent Watch Application"
+            VALUE "FileVersion", "1.0.0.0"
+            VALUE "InternalName", "SWatch.exe"
+            VALUE "LegalCopyright", "Copyright (C) 2024"
+            VALUE "OriginalFilename", "SWatch.exe"
+            VALUE "ProductName", "SWatch"
+            VALUE "ProductVersion", "1.0.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
+
+/////////////////////////////////////////////////////////////////////////////
+// String Table
+
+STRINGTABLE
+BEGIN
+    IDI_SWATCH              "SWatch"
+END

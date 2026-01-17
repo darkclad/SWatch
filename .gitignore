@@ -1,0 +1,89 @@
+# Visual Studio generated files
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build results
+bin/
+obj/
+Debug/
+Release/
+x64/
+x86/
+[Dd]ebug/
+[Rr]elease/
+[Bb]uild/
+
+# Visual Studio project files
+*.vcxproj.filters
+*.vcxproj.user
+
+# Compiled files
+*.obj
+*.o
+*.exe
+*.dll
+*.lib
+*.exp
+*.pdb
+*.ilk
+*.iobj
+*.ipdb
+*.ncb
+*.sdf
+*.opensdf
+*.VC.db
+*.VC.opendb
+
+# Precompiled headers
+*.pch
+*.gch
+ipch/
+
+# IntelliSense
+*.aps
+*.bsc
+*.sbr
+
+# Resource files (generated)
+*.res
+
+# Log files
+*.log
+
+# Temporary files
+*.tmp
+*~
+~$*
+
+# Windows specific
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Backup files
+*.bak
+*.backup
+
+# IDE specific
+.idea/
+*.sublime-workspace
+*.sublime-project
+.vscode/
+.claude/
+
+# Test results
+TestResults/
+*.trx
+
+# NuGet
+packages/
+*.nupkg
+
+# Windows installer files
+*.msi
+*.msm
+*.msp
